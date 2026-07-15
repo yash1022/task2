@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 2 - Contact Form and DOM Practice</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Task 2 home">Task 2</a>
+      <div class="nav-links">
+        <a href="#contact">Contact Form</a>
+        <a href="#layout">Responsive Layout</a>
+        <a href="#todo">To-Do List</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">9 day learning timeline</p>
+        <h1>HTML, CSS, and JavaScript practice project</h1>
+        <p>
+          A compact practice workspace for sending contact details and managing
+          learning tasks during the 9 day timeline.
+        </p>
+      </div>
+      <div class="timeline" aria-label="Task timeline">
+        <article>
+          <span>Days 1-3</span>
+          <h2>HTML and CSS</h2>
+          <p>Build a structured contact form and style each field.</p>
+        </article>
+        <article>
+          <span>Days 4-6</span>
+          <h2>JavaScript</h2>
+          <p>Validate required inputs and check email format before submission.</p>
+        </article>
+        <article>
+          <span>Days 7-9</span>
+          <h2>Responsive DOM</h2>
+          <p>Create adaptive layouts and update page content dynamically.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="layout" class="content-grid" aria-labelledby="layout-title">
+      <div class="section-heading">
+        <p class="eyebrow">Responsive Layout</p>
+        <h2 id="layout-title">Flexbox navigation and CSS Grid content</h2>
+      </div>
+      <article class="feature-card">
+        <h3>Course Request</h3>
+        <p>Collect learner details, questions, and support topics in one place.</p>
+      </article>
+      <article class="feature-card">
+        <h3>Progress Notes</h3>
+        <p>Track practice areas across form building, validation, and layouts.</p>
+      </article>
+      <article class="feature-card">
+        <h3>Daily Tasks</h3>
+        <p>Add and remove small action items as the project work changes.</p>
+      </article>
+    </section>
+
+    <section id="contact" class="work-area" aria-labelledby="contact-title">
+      <div class="section-heading">
+        <p class="eyebrow">Contact Form</p>
+        <h2 id="contact-title">Form validation with JavaScript</h2>
+      </div>
+
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="form-row">
+          <label for="fullName">Full name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="Enter your name" aria-describedby="fullNameError" required>
+          <small class="error-message" id="fullNameError"></small>
+        </div>
+
+        <div class="form-row">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="name@example.com" aria-describedby="emailError" required>
+          <small class="error-message" id="emailError"></small>
+        </div>
+
+        <div class="form-row">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" name="subject" placeholder="What is this about?" aria-describedby="subjectError" required>
+          <small class="error-message" id="subjectError"></small>
+        </div>
+
+        <div class="form-row">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Write your message" aria-describedby="messageError" required></textarea>
+          <small class="error-message" id="messageError"></small>
+        </div>
+
+        <button class="primary-button" type="submit">Submit Message</button>
+        <p class="success-message" id="formSuccess" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="todo" class="work-area" aria-labelledby="todo-title">
+      <div class="section-heading">
+        <p class="eyebrow">DOM Manipulation</p>
+        <h2 id="todo-title">Dynamic to-do list</h2>
+      </div>
+
+      <form class="todo-form" id="todoForm">
+        <label class="sr-only" for="todoInput">New task</label>
+        <input type="text" id="todoInput" placeholder="Add a practice task">
+        <button class="secondary-button" type="submit">Add Task</button>
+      </form>
+
+      <ul class="todo-list" id="todoList" aria-live="polite">
+        <li>
+          <span>Practice contact form validation</span>
+          <button type="button" aria-label="Remove Practice contact form validation">Remove</button>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
